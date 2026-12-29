@@ -28,18 +28,11 @@ export class DataService {
 
   static async getCachedIcs(context: common.UIAbilityContext, path: string): Promise<string | null> {
     try {
-      const cachePath = `${context.filesDir}/${CACHE_DIR}/${path}`;
-      if (fs.accessSync(cachePath)) {
-        const file = fs.openSync(cachePath, fs.OpenMode.READ_ONLY);
-        const stat = fs.statSync(cachePath);
-        const buf = new ArrayBuffer(stat.size);
-        fs.readSync(file.fd, buf);
-        fs.closeSync(file);
-        return buffer.from(buf).toString('utf-8');
-      }
+      const cachePath: string = `${context.filesDir}/${CACHE_DIR}/${path}`;
+      return await fs.readText(cachePath);
     } catch (_) {
+      return null;
     }
-    return null;
   }
 
   static async fetchAndCache(context: common.UIAbilityContext, path: string): Promise<string | null> {
